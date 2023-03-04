@@ -102,3 +102,6 @@ The update_contacts() and toggle_coil() functions are shared between all relay i
 The LuaJIT engine has a chance to see this functions go "hot" as they will be called more often.
 
 They take up less overhead in memory and cache lookups.
+
+# __call Meta-method details
+https://www.oreilly.com/library/view/lua-quick-start/9781789343229/532509e7-fdde-4fb7-82a9-5916fbbc1c8d.xhtml
