@@ -67,6 +67,15 @@ function Relay_mt.__call( table, p1, p2 )
   local obj = {} -- create an empty table for new object instance 
   setmetatable(obj, {__index = Relay}) -- set its metatable to have Relay as its index table (for inheritance)
 
+  print( string.format( "Relay constructor: self:%s table:%s p1:%s p2:%s",
+                tostring( self ),
+                tostring( table ),
+                tostring( p1 ),
+                tostring( p2 )
+                )
+        )
+
+
   obj.property_1 = p1
   obj.property_2 = p2
 
@@ -81,7 +90,8 @@ setmetatable(Relay, Relay_mt)
 local r1 = Relay( "a1", "a2" ) -- create first instance using __call metamethod 
 local r2 = Relay( "b1", "b2" ) -- create second instance using __call metamethod 
 
-while true do -- loop forever 
+function OnUpdate()
+--while true do -- loop forever 
   r1:toggle_coil() -- toggle first instance's coil state using method syntax 
   r1:update_contacts() -- update first instance's contact state based on coil state using method syntax 
   print("r1 Coil: "..tostring(r1.coil)) -- print first instance's current coil state (true or false)
@@ -92,7 +102,7 @@ while true do -- loop forever
   print("r2 Coil: "..tostring(r2.coil)) -- print second instance's current coil state (true or false)
   print("r2 Contacts: "..tostring(r2.contacts)) -- print second instance's current contact state (true or false)
   
-  os.execute("sleep "..1) -- wait for one second before next iteration (this may vary depending on your system)
+  --os.execute("sleep "..1) -- wait for one second before next iteration (this may vary depending on your system)
 end
 
 ```
