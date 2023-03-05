@@ -63,7 +63,7 @@ end
 local Relay_mt = {}
 
 -- define __call metamethod to create new instances of relay class
-function Relay_mt:__call( table, p1, p2 )
+function Relay_mt.__call( table, p1, p2 )
   local obj = {} -- create an empty table for new object instance 
   setmetatable(obj, {__index = Relay}) -- set its metatable to have Relay as its index table (for inheritance)
 
